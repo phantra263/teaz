@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeaZ — Project Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="projects.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="intro" aria-hidden="true">TeaZ</div>
+  <header>
+    <button id="brand" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span>TeaZ</span><i></i>
+    </button>
+    <nav id="menu" hidden>
+      <button id="home">Projects</button>
+      <button id="motion" aria-pressed="false">Motion</button>
+    </nav>
+    <button id="filters" aria-controls="categories" aria-expanded="false">Filter <span>+</span></button>
+    <nav id="categories" aria-label="Project filters"></nav>
+    <div class="tools">
+      <output id="count" aria-label="Project count"></output>
+      <label><i></i><input type="search" placeholder="Search" aria-label="Search projects" autocomplete="off"></label>
+      <button id="view" aria-label="Grid view" title="Grid view" aria-pressed="false"><i></i></button>
+    </div>
+  </header>
+  <main></main>
+  <footer>
+    <span>TeaZ</span>
+    <button id="top" type="button">Back to top ↑</button>
+  </footer>
+  <section id="gallery" hidden aria-label="Project gallery">
+    <div id="details"></div>
+    <div id="track" tabindex="0" aria-label="Gallery images"></div>
+    <div class="bar">
+      <button id="close">← Projects</button>
+      <button id="previous" aria-label="Previous image">←</button>
+      <output id="position"></output>
+      <button id="next" aria-label="Next image">→</button>
+      <button id="full" aria-label="Toggle fullscreen">⛶</button>
+    </div>
+  </section>
+</body>
+</html>
