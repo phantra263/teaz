@@ -109,13 +109,22 @@ window.addEventListener('scroll', requestScale, {passive: true})
 window.addEventListener('resize', requestScale)
 setMotion(true)
 const suggestions = ['Museum', 'Education', 'France', 'Sustainability', 'Copenhagen']
+const mobile = matchMedia('(max-width: 740px)')
 let hint = 0
 setInterval(() => {
-    if (reduced || search.value || document.activeElement === search) return
+    if (mobile.matches || reduced || search.value || document.activeElement === search) return
     search.placeholder = suggestions[hint++ % suggestions.length]
     search.animate([{opacity: 0, transform: 'translateY(5px)'}, {opacity: 1, transform: 'none'}], 320)
 }, 2200)
-search.onfocus = () => { search.placeholder = 'Search' }
+mobile.onchange = () => { search.placeholder = 'Search' }
+search.onfocus = () => {
+  hideMenus()
+  search.placeholder = 'Search'
+}
+$('#done').onclick = () => $('#brand').focus({preventScroll: true})
+search.onkeydown = event => {
+  if (event.key === 'Enter') search.blur()
+}
 
 function toggle(button, expanded) {
   button.setAttribute('aria-expanded', expanded)
@@ -322,6 +331,7 @@ function openProject(project, card) {
   })) {
     if (!value || value === 'None') continue
     const paragraph = document.createElement('p')
+    if (label === 'Client') paragraph.className = 'client'
     const caption = document.createElement('small')
     caption.textContent = label
     paragraph.append(caption, value)
@@ -348,7 +358,9 @@ function openProject(project, card) {
   updatePosition()
   $('#close').focus({preventScroll: true})
   const bounds = gallery.getBoundingClientRect()
-  const adjustment = bounds.top + track.offsetHeight / 2 - innerHeight / 2
+  const adjustment = mobile.matches
+    ? bounds.top - $('header').offsetHeight - 8
+    : bounds.top + track.offsetHeight / 2 - innerHeight / 2
   if (adjustment) window.scrollBy({top: adjustment, behavior: card && !reduced ? 'smooth' : 'instant'})
   if (card && !reduced) {
     const img = track.querySelector('img')

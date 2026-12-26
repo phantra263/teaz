@@ -72,7 +72,7 @@ header {
 #menu { width: max(18vw, 210px); padding-right: 20px; max-height: calc(100dvh - var(--header)); overflow: auto; animation: appear .35s both }
 #menu > * { display: block; margin-bottom: 14px; font-size: clamp(18px, 1.65vw, 28px); letter-spacing: -.04em; animation: appear .4s both }
 #menu > :nth-child(2) { animation-delay: 40ms }
-#filters { display: none }
+#filters, #done { display: none }
 .tools, label, .bar { display: flex; align-items: center; gap: 14px }
 #count, #position { color: var(--gray); font: 13px/1 Arial; font-variant-numeric: tabular-nums }
 .tools { gap: 14px; justify-self: end; font-size: 13px }
@@ -265,37 +265,70 @@ button:disabled { opacity: .3; cursor: default }
   .grid { grid-template-columns: repeat(2,1fr) }
 }
 @media(max-width: 740px) {
-  main:not(.grid) .photo { scale: calc(1 + var(--wave, 0) * .65) }
-  :root { --header: 72px; --edge: 18px }
-  header { display: flex; justify-content: space-between; gap: 10px }
-  #brand span { font-size: 32px }
-  #brand { gap: 12px }
-  #filters { display: block }
+  :root { --header: 64px; --edge: clamp(14px, 4.5vw, 24px) }
+  header { display: flex; justify-content: space-between; gap: 6px }
+  #brand span { font-size: 27px; letter-spacing: -.06em }
+  #brand { min-width: 70px; min-height: 44px }
+  #filters { display: block; white-space: nowrap; min-height: 44px; padding: 0 6px }
   #filters[aria-expanded=true] { color: var(--blue) }
-  .tools { gap: 6px }
-  input { width: 70px }
-  input:focus { width: 25vw }
+  .tools { gap: 4px }
+  #view { display: grid; place-items: center; width: 44px; height: 44px }
+  label { gap: 9px; min-height: 44px; padding-left: 6px }
+  label i { flex-shrink: 0 }
+  input { width: 72px; font-size: 16px; transition: none }
+  .tools:has(input:focus, #done:focus) {
+    position: absolute;
+    inset: 0;
+    background: white;
+    padding-inline: var(--edge);
+    gap: 12px;
+  }
+  .tools:has(input:focus, #done:focus) label { flex: 1; min-width: 0 }
+  .tools:has(input:focus, #done:focus) input { width: 100%; min-width: 0 }
+  .tools:has(input:focus, #done:focus) #view { display: none }
+  .tools:has(input:focus, #done:focus) #done { display: block; min-height: 44px; padding: 0 8px; font-size: 15px }
   #menu, #categories { position: fixed; top: var(--header); left: 0; width: 100%; padding: 12px var(--edge); max-height: calc(100dvh - var(--header)); height: auto; box-shadow: 0 25px 28px #0001; overflow-y: auto; background: white }
   #categories:not(.visible) { display: none }
-  #categories { font-size: 15px }
+  #categories { font-size: 16px; overscroll-behavior: contain }
+  #categories button, #menu > button { min-height: 44px }
+  #categories .sub button { font-size: 15px }
   .category { border-top: 1px solid #dedede }
   .sub button { padding-left: 14px }
-  main { padding-top: 0; gap: 18px }
+  main { padding-top: 8px; gap: 26px }
+  main:not(.grid) .photo { scale: calc(1 + var(--wave, 0) * .32) }
   .project { display: block }
-  .caption { display: block; padding: 9px 0 0; max-width: none }
+  .caption { display: flow-root; padding: 12px 0 0; max-width: none; overflow-wrap: anywhere }
+  .name { font-size: 16px; line-height: 1.25 }
   .icon { float: right; margin: 0 0 0 12px; width: 36px; height: 36px }
-  .place { margin-top: 5px }
+  .place { margin-top: 5px; font-size: 13px }
   .grid { gap: 26px 12px }
   .grid .name { font-size: 15px }
   .grid .caption { margin: 0 }
   .grid .place { font-size: 12px }
-  #gallery { --height: min(64vh, 90vw / var(--ratio)); grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--height) 52px auto }
+  #gallery { --height: min(64dvh, (100vw - 2 * var(--edge)) / var(--ratio)); grid-template-rows: var(--height) 56px auto }
+  #track { gap: 12px }
+  #gallery:not(:fullscreen) .slide { flex-basis: 100% }
+  #gallery:not(:fullscreen) .slide:first-child, #gallery:not(:fullscreen) .slide:last-child { margin: 0 }
   #details { grid-row: 3; text-align: left; overflow: visible; display: block }
-  #details .caption { padding-top: 0 }
-  .info { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px }
+  #details .caption { padding-top: 12px }
+  #details .name { font-size: 19px }
+  .info { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; line-height: 1.45 }
+  .info .client { grid-column: 1 / -1 }
   #gallery:fullscreen { grid-template-rows: var(--height) 55px }
-  .bar { gap: 9px; font-size: 12px }
+  .bar { gap: 4px; font-size: 13px }
+  .bar button { min-height: 44px; min-width: 44px }
   #full, #previous, #next { font-size: 20px }
+  #position { min-width: 46px; text-align: center }
+  #top { width: 44px; padding: 0; font-size: 21px; bottom: max(12px, env(safe-area-inset-bottom)) }
+  #top span { display: none }
+}
+@media(max-width: 359px) {
+  #brand span { font-size: 24px }
+  #brand { min-width: 62px }
+  .tools { gap: 0 }
+  label { gap: 7px; padding-left: 0 }
+  input { width: 62px }
+  #filters { font-size: 14px; padding: 0 }
 }
 .reduced #intro { display: none }
 .reduced .project { --wave: 0 !important }
